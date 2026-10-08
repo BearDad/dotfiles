@@ -18,7 +18,7 @@ return {
       end,
       desc = 'show scratch pad',
 
-      vim.keymap.set({ 'n', 'v' }, '<leader>ps', function()
+      vim.keymap.set({ 'n', 'x' }, '<leader>ps', function()
         local scratchpad = require 'scratchpad'
         scratchpad.ui:sync()
       end, { desc = 'Push selection / current line to scratchpad' }),
