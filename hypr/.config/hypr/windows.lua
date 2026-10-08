@@ -208,7 +208,7 @@ hl.window_rule({
 	},
 	workspace = "special",
 	float = true,
-	size = { 1650, 1000 },
+	size = { 990, 600 },
 	center = true,
 })
 
@@ -218,7 +218,7 @@ hl.window_rule({
 	match = { class = "^com\\.t3tools\\.T3Code$" },
 	workspace = "special:IA",
 	float = true,
-	size = { 1650, 1000 },
+	size = { 990, 600 },
 	center = true,
 })
 
