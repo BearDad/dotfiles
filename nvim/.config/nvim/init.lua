@@ -1271,11 +1271,11 @@ vim.cmd [[
 ]]
 vim.opt.guicursor = 'n-v-c:block,i-ci-ve:hor1-blinkon0'
 vim.keymap.set('n', '<leader>n', '<cmd>NerdIcons<cr>', { desc = 'Open NerdIcons' })
-vim.keymap.set({ 'n', 'v' }, '<C-p>', '"*p', { desc = 'Paste from selection clipboard' })
-vim.keymap.set({ 'n', 'v' }, 'p', '"+p', { desc = 'Paste from system clipboard' })
-vim.keymap.set({ 'v', 'n' }, '<leader>tt', '<cmd>TSBufToggle highlight<cr>', { desc = 'Toggle Tree-sitter highlighting' })
-vim.keymap.set({ 'n', 'v', 'x' }, ';', ':')
-vim.keymap.set({ 'n', 'v', 'x' }, ':', ';')
+-- 'x' (visual only), not 'v': 'v' also covers select mode, so these fired inside snippet placeholders
+vim.keymap.set({ 'n', 'x' }, '<C-p>', '"*p', { desc = 'Paste from selection clipboard' })
+vim.keymap.set({ 'n', 'x' }, 'p', '"+p', { desc = 'Paste from system clipboard' })
+vim.keymap.set({ 'n', 'x' }, ';', ':')
+vim.keymap.set({ 'n', 'x' }, ':', ';')
 
 vim.keymap.set({ 'x', 'n' }, '<C-s>', [[<esc>:'<,'>s/]], { desc = 'Enter substitute mode' })
 
@@ -1302,8 +1302,8 @@ vim.keymap.set('i', '<A-k>', '<esc><cmd>m .-2<cr>==gi', { desc = 'Move Up' })
 vim.keymap.set('v', '<A-k>', ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = 'Move Up' })
 
 -- better indenting
-vim.keymap.set('v', '<', '<gv')
-vim.keymap.set('v', '>', '>gv')
+vim.keymap.set('x', '<', '<gv')
+vim.keymap.set('x', '>', '>gv')
 
 -- commenting
 vim.keymap.set('n', 'gco', 'o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>', { desc = 'Add Comment Below' })
