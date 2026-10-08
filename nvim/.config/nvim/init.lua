@@ -1870,12 +1870,14 @@ local harpoon = require 'harpoon'
 harpoon:setup()
 -- REQUIRED
 
-vim.keymap.set('n', '<Leader>a', function() harpoon:list():add() end, { desc = '[H]arpoon: Add' })
+-- <Leader>m, not <Leader>a: <Leader>a is the Arduino prefix (aa, ab, au...), so it waited timeoutlen
+vim.keymap.set('n', '<Leader>m', function() harpoon:list():add() end, { desc = '[H]arpoon: [M]ark file' })
 vim.keymap.set('n', '<C-e>', function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, { desc = '[H]arpoon: Toggle quick menu' })
 
-vim.keymap.set('n', '<C-1>', function() harpoon:list():select(1) end, { desc = '[H]arpoon: Select 1' })
-vim.keymap.set('n', '<C-2>', function() harpoon:list():select(2) end, { desc = '[H]arpoon: Select 2' })
-vim.keymap.set('n', '<C-3>', function() harpoon:list():select(3) end, { desc = '[H]arpoon: Select 3' })
-vim.keymap.set('n', '<C-4>', function() harpoon:list():select(4) end, { desc = '[H]arpoon: Select 4' })
+-- Space (left thumb) then right home row: no layer, no modifier chord on the Corne
+vim.keymap.set('n', '<Leader>h', function() harpoon:list():select(1) end, { desc = '[H]arpoon: Select 1' })
+vim.keymap.set('n', '<Leader>j', function() harpoon:list():select(2) end, { desc = '[H]arpoon: Select 2' })
+vim.keymap.set('n', '<Leader>k', function() harpoon:list():select(3) end, { desc = '[H]arpoon: Select 3' })
+vim.keymap.set('n', '<Leader>l', function() harpoon:list():select(4) end, { desc = '[H]arpoon: Select 4' })
 
 -- Toggle previous & next buffers stored within Harpoon list
