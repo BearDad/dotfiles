@@ -79,7 +79,6 @@ if status is-interactive
     alias v="nvim"
     alias lg="lazygit"
     alias gbd="git branch --merged | grep -v "\*" | xargs -n 1 git branch -d"
-    alias piopio="pio run -t clean -t compiledb -t upload -t monitor"
     # oh-my-posh init fish --config ~/tokyonight.toml | source
 end
 
