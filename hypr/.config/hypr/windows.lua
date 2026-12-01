@@ -194,7 +194,9 @@ hl.window_rule({
 })
 hl.window_rule({
 	name = "media-workspace",
-	match = { class = "chrome-netflix.com__-Default|chrome-www.primevideo.com__-Default" },
+	-- Streaming webapps run on XWayland (DRM video is black on Wayland + NVIDIA)
+	-- and share this class via `chromium --class=chromium-streaming`
+	match = { class = "^chromium-streaming$" },
 	workspace = "10",
 })
 
