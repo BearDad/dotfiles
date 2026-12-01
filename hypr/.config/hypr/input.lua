@@ -2,7 +2,7 @@ hl.config({
 
 	input = {
 		kb_layout = "us",
-		kb_variant = "intl",
+		kb_variant = "altgr-intl",
 		follow_mouse = 1,
 		-- # kb_options = korean:ralt_hangul,
 		-- # kb_options = caps:swapescape,
