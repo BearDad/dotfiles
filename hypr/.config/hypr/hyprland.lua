@@ -72,3 +72,6 @@ require("keybindings")
 --------------------------------
 require("windows")
 require("workspaces")
+
+
+hl.bind("SUPER + T", hl.dsp.global("com.t3tools.T3Code:capture-window"))
