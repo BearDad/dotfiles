@@ -10,3 +10,8 @@ hl.env("XCURSOR_SIZE", "16")
 
 hl.env("GDK_BACKEND", "wayland")
 hl.env("QT_QPA_PLATFORM", "wayland")
+
+-- GTK >= 4.24 asks for blur through ext-background-effect-v1 and leaves it off
+-- unless the app's CSS requests it, so Hyprland's decoration.blur never showed.
+-- Without the protocol, GTK4 windows get the normal compositor blur.
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")

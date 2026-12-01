@@ -74,8 +74,7 @@ hl.window_rule({
 	opacity = "0.80 override 0.80 override 1",
 })
 hl.window_rule({
-	-- pavucontrol stays opaque: with no blur the text behind it bleeds through
-	match = { class = "blueman-manager|nm-applet|nm-connection-editor" },
+	match = { class = "org.pulseaudio.pavucontrol|blueman-manager|nm-applet|nm-connection-editor" },
 	opacity = "0.80 override 0.70 override 1",
 })
 hl.window_rule({
