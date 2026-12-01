@@ -322,7 +322,6 @@ require('lazy').setup({
       spec = {
         { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
         { '<leader>t', group = '[T]oggle' },
-        { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
         { 'gr', group = 'LSP Actions', mode = { 'n' } },
       },
     },
@@ -1866,8 +1865,24 @@ vim.filetype.add {
 -- Harpoon
 local harpoon = require 'harpoon'
 
+-- One list per git root, not per cwd: from embeded/motor the root is embeded (submodule .git file)
+local function harpoon_root() return vim.fs.root(vim.fn.getcwd(), '.git') or vim.fn.getcwd() end
+local harpoon_select = require('harpoon.config').get_default_config().default.select
+
 -- REQUIRED
-harpoon:setup()
+harpoon:setup {
+  settings = { key = harpoon_root },
+  default = {
+    get_root_dir = harpoon_root,
+    -- the default select opens item.value relative to cwd; make it absolute from the root
+    select = function(item, list, options)
+      if item and not vim.startswith(item.value, '/') then
+        item = vim.tbl_extend('force', item, { value = vim.fs.normalize(vim.fs.joinpath(harpoon_root(), item.value)) })
+      end
+      harpoon_select(item, list, options)
+    end,
+  },
+}
 -- REQUIRED
 
 -- <Leader>m, not <Leader>a: <Leader>a is the Arduino prefix (aa, ab, au...), so it waited timeoutlen
@@ -1879,5 +1894,3 @@ vim.keymap.set('n', '<Leader>h', function() harpoon:list():select(1) end, { desc
 vim.keymap.set('n', '<Leader>j', function() harpoon:list():select(2) end, { desc = '[H]arpoon: Select 2' })
 vim.keymap.set('n', '<Leader>k', function() harpoon:list():select(3) end, { desc = '[H]arpoon: Select 3' })
 vim.keymap.set('n', '<Leader>l', function() harpoon:list():select(4) end, { desc = '[H]arpoon: Select 4' })
-
--- Toggle previous & next buffers stored within Harpoon list
