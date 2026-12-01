@@ -51,6 +51,7 @@ require("env")
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
+require("lookAndFeel")
 require("animations")
 ----------------
 ----  MISC  ----
