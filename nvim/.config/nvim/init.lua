@@ -166,9 +166,14 @@ vim.o.confirm = true
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
--- Clear highlights on search when pressing <Esc> in normal mode
---  See `:help hlsearch`
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+-- Clear search highlights and multicursors on <Esc> in normal mode
+--  <C-l> (the 0.13 default clear) is taken by window/tmux navigation
+--  See `:help hlsearch`, `:help mcursor-clear`
+local mcursor_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+vim.keymap.set('n', '<Esc>', function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, mcursor_ns, 0, -1)
+end, { desc = 'Clear search highlight and multicursors' })
 
 -- Diagnostic Config & Keymaps
 -- See :help vim.diagnostic.Opts
