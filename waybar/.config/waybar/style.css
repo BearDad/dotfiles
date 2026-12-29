@@ -1,50 +1,421 @@
-* {
-  font-family: JetBrainsMono Nerd Font;
+/* No "*" reset here: it would also strip the tray menus (padding, checkmarks) */
+#waybar {
+  font-family: "JetBrainsMono Nerd Font";
   font-size: 12px;
-  padding: 0;
-  margin: 0;
+  color: #dcd7ba; /* fujiWhite */
+  background: #1f1f28; /* sumiInk */
 }
 
-#waybar {
-  color: #dcd7ba; /* fujiWhite */
-  background-color: #1f1f28; /* sumiInk0 */
-}
+/* ---------- Workspaces: one 22px cell each ---------- */
 
 #workspaces button {
-  padding: 0 3px;
+  min-width: 22px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: no-repeat center;
+  box-shadow: none;
+  transition: none; /* the GTK theme would fade over the animations */
+  animation: hop-r 200ms ease-in-out 2;
+}
+
+/* The first cell reaches the screen corner, so it is easy to click */
+#workspaces button:first-child {
+  padding-left: 5px;
+  background-position: 5px center;
+  animation-name: hop-first;
+}
+
+/* Ghosts after Pac-Man look back at him */
+#workspaces button.active ~ button {
+  animation-name: hop-l;
+}
+
+/* The hop travels with Pac-Man: each ghost starts a little after the one before */
+#workspaces button:nth-child(5n+2) {
+  animation-delay: 25ms;
+}
+
+#workspaces button:nth-child(5n+3) {
+  animation-delay: 50ms;
+}
+
+#workspaces button:nth-child(5n+4) {
+  animation-delay: 75ms;
+}
+
+#workspaces button:nth-child(5n+5) {
+  animation-delay: 100ms;
+}
+
+#workspaces button.active ~ button:nth-child(5n+1) {
+  animation-delay: 100ms;
+}
+
+#workspaces button.active ~ button:nth-child(5n+2) {
+  animation-delay: 75ms;
+}
+
+#workspaces button.active ~ button:nth-child(5n+3) {
+  animation-delay: 50ms;
+}
+
+#workspaces button.active ~ button:nth-child(5n+4) {
+  animation-delay: 25ms;
+}
+
+#workspaces button.active ~ button:nth-child(5n+5) {
+  animation-delay: 0ms;
+}
+
+/* One colour per workspace, repeating every five. Red stays free for urgent */
+#workspaces button:nth-child(5n+1) {
+  background-image: -gtk-scaled(url("icons/ghost-pink-r.svg"), url("icons/ghost-pink-r@2.svg"));
+}
+
+#workspaces button.active ~ button:nth-child(5n+1) {
+  background-image: -gtk-scaled(url("icons/ghost-pink-l.svg"), url("icons/ghost-pink-l@2.svg"));
+}
+
+#workspaces button:nth-child(5n+2) {
+  background-image: -gtk-scaled(url("icons/ghost-blue-r.svg"), url("icons/ghost-blue-r@2.svg"));
+}
+
+#workspaces button.active ~ button:nth-child(5n+2) {
+  background-image: -gtk-scaled(url("icons/ghost-blue-l.svg"), url("icons/ghost-blue-l@2.svg"));
+}
+
+#workspaces button:nth-child(5n+3) {
+  background-image: -gtk-scaled(url("icons/ghost-orange-r.svg"), url("icons/ghost-orange-r@2.svg"));
+}
+
+#workspaces button.active ~ button:nth-child(5n+3) {
+  background-image: -gtk-scaled(url("icons/ghost-orange-l.svg"), url("icons/ghost-orange-l@2.svg"));
+}
+
+#workspaces button:nth-child(5n+4) {
+  background-image: -gtk-scaled(url("icons/ghost-violet-r.svg"), url("icons/ghost-violet-r@2.svg"));
+}
+
+#workspaces button.active ~ button:nth-child(5n+4) {
+  background-image: -gtk-scaled(url("icons/ghost-violet-l.svg"), url("icons/ghost-violet-l@2.svg"));
+}
+
+#workspaces button:nth-child(5n+5) {
+  background-image: -gtk-scaled(url("icons/ghost-green-r.svg"), url("icons/ghost-green-r@2.svg"));
+}
+
+#workspaces button.active ~ button:nth-child(5n+5) {
+  background-image: -gtk-scaled(url("icons/ghost-green-l.svg"), url("icons/ghost-green-l@2.svg"));
+}
+
+/* States. ":nth-child(n)" matches everything; it only makes them win over the colours */
+
+/* Shown on the other monitor */
+#workspaces button.visible:nth-child(n) {
+  background-image: -gtk-scaled(url("icons/ghost-visible-r.svg"), url("icons/ghost-visible-r@2.svg"));
+}
+
+#workspaces button.active ~ button.visible:nth-child(n) {
+  background-image: -gtk-scaled(url("icons/ghost-visible-l.svg"), url("icons/ghost-visible-l@2.svg"));
+}
+
+#workspaces button.empty:nth-child(n),
+#workspaces button.active ~ button.empty:nth-child(n) {
+  background-image: -gtk-scaled(url("icons/pellet.svg"), url("icons/pellet@2.svg"));
+  animation: none;
+}
+
+#workspaces button.visible.empty:nth-child(n),
+#workspaces button.active ~ button.visible.empty:nth-child(n) {
+  background-image: -gtk-scaled(url("icons/pellet-visible.svg"), url("icons/pellet-visible@2.svg"));
+}
+
+#workspaces button.urgent:nth-child(n) {
+  background-image: -gtk-scaled(url("icons/ghost-urgent-r.svg"), url("icons/ghost-urgent-r@2.svg"));
+  animation: flash-r 400ms linear 6;
+}
+
+#workspaces button.active ~ button.urgent:nth-child(n) {
+  background-image: -gtk-scaled(url("icons/ghost-urgent-l.svg"), url("icons/ghost-urgent-l@2.svg"));
+  animation: flash-l 400ms linear 6;
+}
+
+#workspaces button.active:nth-child(n),
+#workspaces button.active.visible.empty:nth-child(n) {
+  background-image: -gtk-scaled(url("icons/pacman.svg"), url("icons/pacman@2.svg"));
+  /* "glow" is over before it shows. Having run, it does not start again when
+     the last window closes. "chomp" goes first so it stays on top */
+  animation: chomp 180ms linear 3, glow 1ms linear 1;
+}
+
+/* He turns around when an urgent ghost is behind him, or when he is last and
+   all the ghosts are */
+#workspaces button.active:last-child:nth-child(n),
+#workspaces button.active.visible.empty:last-child:nth-child(n),
+#workspaces button.urgent ~ button.active:nth-child(n),
+#workspaces button.urgent ~ button.active.visible.empty:nth-child(n) {
+  background-image: -gtk-scaled(url("icons/pacman-l.svg"), url("icons/pacman-l@2.svg"));
+  animation: chomp-l 180ms linear 3, glow 1ms linear 1;
+}
+
+/* An empty workspace: the dot glows first, then he eats it */
+#workspaces button.active.visible.empty:nth-child(n) {
+  animation: glow 300ms linear 1, chomp 180ms linear 300ms 3;
+}
+
+#workspaces button.active.visible.empty:last-child:nth-child(n),
+#workspaces button.urgent ~ button.active.visible.empty:nth-child(n) {
+  animation: glow 300ms linear 1, chomp-l 180ms linear 300ms 3;
+}
+
+/* Point at a ghost and it gets scared: Pac-Man is about to come */
+#workspaces button:hover:not(.active):not(.urgent):not(.empty) {
+  background-image: -gtk-scaled(url("icons/ghost-scared.svg"), url("icons/ghost-scared@2.svg"));
+}
+
+#workspaces button.empty:hover:not(.active):nth-child(n):nth-child(n) {
+  background-image: -gtk-scaled(url("icons/pellet-hover.svg"), url("icons/pellet-hover@2.svg"));
+}
+
+/* ---------- Animations: all of them stop by themselves ---------- */
+
+/* Pac-Man takes three bites when he arrives */
+@keyframes chomp {
+  0% { background-image: -gtk-scaled(url("icons/pacman-closed.svg"), url("icons/pacman-closed@2.svg")); }
+  49% { background-image: -gtk-scaled(url("icons/pacman-closed.svg"), url("icons/pacman-closed@2.svg")); }
+  50% { background-image: -gtk-scaled(url("icons/pacman.svg"), url("icons/pacman@2.svg")); }
+  100% { background-image: -gtk-scaled(url("icons/pacman.svg"), url("icons/pacman@2.svg")); }
+}
+
+@keyframes chomp-l {
+  0% { background-image: -gtk-scaled(url("icons/pacman-closed-l.svg"), url("icons/pacman-closed-l@2.svg")); }
+  49% { background-image: -gtk-scaled(url("icons/pacman-closed-l.svg"), url("icons/pacman-closed-l@2.svg")); }
+  50% { background-image: -gtk-scaled(url("icons/pacman-l.svg"), url("icons/pacman-l@2.svg")); }
+  100% { background-image: -gtk-scaled(url("icons/pacman-l.svg"), url("icons/pacman-l@2.svg")); }
+}
+
+@keyframes glow {
+  0% { background-image: -gtk-scaled(url("icons/pellet.svg"), url("icons/pellet@2.svg")); }
+  15% { background-image: -gtk-scaled(url("icons/glow-1.svg"), url("icons/glow-1@2.svg")); }
+  45% { background-image: -gtk-scaled(url("icons/glow-2.svg"), url("icons/glow-2@2.svg")); }
+  75% { background-image: -gtk-scaled(url("icons/glow-3.svg"), url("icons/glow-3@2.svg")); }
+  100% { background-image: -gtk-scaled(url("icons/glow-3.svg"), url("icons/glow-3@2.svg")); }
+}
+
+/* The ghosts he passes hop as they turn. -l and -r are the same on purpose:
+   the change of name is what restarts the animation */
+@keyframes hop-r {
+  0% { background-position: 50% 50%; }
+  50% { background-position: 50% -3px; }
+  100% { background-position: 50% 50%; }
+}
+
+@keyframes hop-l {
+  0% { background-position: 50% 50%; }
+  50% { background-position: 50% -3px; }
+  100% { background-position: 50% 50%; }
+}
+
+@keyframes hop-first {
+  0% { background-position: 5px 50%; }
+  50% { background-position: 5px -3px; }
+  100% { background-position: 5px 50%; }
+}
+
+/* An urgent ghost flashes, then stays red */
+@keyframes flash-r {
+  0% { background-image: -gtk-scaled(url("icons/ghost-urgent-r.svg"), url("icons/ghost-urgent-r@2.svg")); }
+  49% { background-image: -gtk-scaled(url("icons/ghost-urgent-r.svg"), url("icons/ghost-urgent-r@2.svg")); }
+  50% { background-image: -gtk-scaled(url("icons/ghost-flash.svg"), url("icons/ghost-flash@2.svg")); }
+  100% { background-image: -gtk-scaled(url("icons/ghost-flash.svg"), url("icons/ghost-flash@2.svg")); }
+}
+
+@keyframes flash-l {
+  0% { background-image: -gtk-scaled(url("icons/ghost-urgent-l.svg"), url("icons/ghost-urgent-l@2.svg")); }
+  49% { background-image: -gtk-scaled(url("icons/ghost-urgent-l.svg"), url("icons/ghost-urgent-l@2.svg")); }
+  50% { background-image: -gtk-scaled(url("icons/ghost-flash.svg"), url("icons/ghost-flash@2.svg")); }
+  100% { background-image: -gtk-scaled(url("icons/ghost-flash.svg"), url("icons/ghost-flash@2.svg")); }
+}
+
+/* The tray arrow turns around when the tray opens. Bright, as the mouse is on it */
+@keyframes arrow-open {
+  0% { background-image: -gtk-scaled(url("icons/arrow-0-hover.svg"), url("icons/arrow-0-hover@2.svg")); }
+  32% { background-image: -gtk-scaled(url("icons/arrow-0-hover.svg"), url("icons/arrow-0-hover@2.svg")); }
+  33% { background-image: -gtk-scaled(url("icons/arrow-1.svg"), url("icons/arrow-1@2.svg")); }
+  65% { background-image: -gtk-scaled(url("icons/arrow-1.svg"), url("icons/arrow-1@2.svg")); }
+  66% { background-image: -gtk-scaled(url("icons/arrow-2.svg"), url("icons/arrow-2@2.svg")); }
+  99% { background-image: -gtk-scaled(url("icons/arrow-2.svg"), url("icons/arrow-2@2.svg")); }
+  100% { background-image: -gtk-scaled(url("icons/arrow-3-hover.svg"), url("icons/arrow-3-hover@2.svg")); }
+}
+
+@keyframes arrow-close {
+  0% { background-image: -gtk-scaled(url("icons/arrow-3-hover.svg"), url("icons/arrow-3-hover@2.svg")); }
+  32% { background-image: -gtk-scaled(url("icons/arrow-3-hover.svg"), url("icons/arrow-3-hover@2.svg")); }
+  33% { background-image: -gtk-scaled(url("icons/arrow-2.svg"), url("icons/arrow-2@2.svg")); }
+  65% { background-image: -gtk-scaled(url("icons/arrow-2.svg"), url("icons/arrow-2@2.svg")); }
+  66% { background-image: -gtk-scaled(url("icons/arrow-1.svg"), url("icons/arrow-1@2.svg")); }
+  99% { background-image: -gtk-scaled(url("icons/arrow-1.svg"), url("icons/arrow-1@2.svg")); }
+  100% { background-image: -gtk-scaled(url("icons/arrow-0-hover.svg"), url("icons/arrow-0-hover@2.svg")); }
+}
+
+/* ---------- Modules ---------- */
+
+/* Icons use the proportional font so wide glyphs are not cut */
+#pulseaudio,
+#power-profiles-daemon,
+#idle_inhibitor,
+#custom-recording,
+#custom-power {
+  font-family: "JetBrainsMono Nerd Font Propo";
+  font-size: 14px;
+}
+
+#clock,
+#tray,
+#temperature,
+#network,
+#pulseaudio,
+#power-profiles-daemon,
+#idle_inhibitor,
+#battery,
+#custom-power {
+  padding: 0 5px;
+}
+
+#custom-recording {
+  padding: 0 0 0 5px;
+}
+
+#custom-power {
+  padding-right: 11px;
+}
+
+/* Short dividers between groups */
+#apps,
+#idle_inhibitor {
+  margin-right: 7px;
+  padding-right: 12px;
+  background: linear-gradient(#54546d, #54546d) no-repeat right center / 1px 14px;
+}
+
+/* Tray drawer. Waybar puts ":hover" on #apps only while it is open */
+#apps {
+  padding-left: 8px;
+  padding-right: 7px;
+}
+
+#custom-apps {
+  min-width: 14px;
+  background: -gtk-scaled(url("icons/arrow-0.svg"), url("icons/arrow-0@2.svg")) no-repeat center;
+  animation: arrow-close 250ms linear;
+}
+
+#apps:hover #custom-apps {
+  background-image: -gtk-scaled(url("icons/arrow-3.svg"), url("icons/arrow-3@2.svg"));
+  animation: arrow-open 250ms linear;
+}
+
+#apps box:hover #custom-apps {
+  background-image: -gtk-scaled(url("icons/arrow-0-hover.svg"), url("icons/arrow-0-hover@2.svg"));
+}
+
+#apps:hover box:hover #custom-apps {
+  background-image: -gtk-scaled(url("icons/arrow-3-hover.svg"), url("icons/arrow-3-hover@2.svg"));
+}
+
+/* Muted colours from Kanagawa Dragon */
+#network,
+#pulseaudio,
+#power-profiles-daemon,
+#idle_inhibitor,
+#battery,
+#custom-power {
+  transition: color 150ms;
+}
+
+#network {
+  color: #8ba4b0;
+}
+
+#pulseaudio {
+  color: #a292a3;
+}
+
+#power-profiles-daemon {
+  color: #c4b28a;
+}
+
+#idle_inhibitor.activated {
+  color: #b6927b;
+}
+
+#battery {
+  color: #8a9a7b;
+}
+
+#custom-power {
+  color: #c4746e;
+}
+
+/* States: grey is off, orange is a warning, red needs attention */
+#idle_inhibitor.deactivated,
+#pulseaudio.muted,
+#network.disabled {
   color: #727169; /* fujiGray */
 }
 
-/* #workspaces button.active { */
-/*   color: #dcd7ba;  */
-/*   background: #2d4f67;  */
-/* } */
-
-#workspaces button:hover {
-  background: #223249; /* waveBlue1 */
+#battery.warning:not(.charging) {
+  color: #ff9e3b; /* roninYellow */
 }
 
-/* #memory, */
-/* #custom-platform-profile { */
-/*   padding-left: 1em; */
-/* } */
-
-#wireplumber,
-#battery,
-#idle_inhibitor,
-#language,
-#network,
-#bluetooth,
-#tray {
-  padding-right: 4px;
+#custom-recording.recording {
+  color: #e82424; /* samuraiRed */
 }
 
-/* Divider before the tray and before the battery, so third-party tray
-   icons (which don't follow the bar's colors) read as their own group
-   instead of blending into the battery/power icons next to them. */
-#tray,
-#battery {
-  border-left: 1px solid #727169; /* fujiGray, same tone as inactive workspaces */
-  padding-left: 8px;
+/* Thin text needs a lighter red than the solid shapes, and more weight than the warning */
+#temperature.critical,
+#network.disconnected,
+#battery.critical:not(.charging) {
+  color: #ff5d62; /* peachRed */
+  font-weight: bold;
 }
 
+#custom-recording.recording:hover {
+  color: #ff5d62;
+}
+
+/* Clickable icons light up under the mouse */
+#network:hover,
+#pulseaudio:hover,
+#power-profiles-daemon:hover,
+#idle_inhibitor:hover,
+#custom-power:hover {
+  color: #dcd7ba;
+}
+
+/* ---------- Tooltips and tray menus ---------- */
+
+tooltip,
+#tray menu {
+  color: #dcd7ba;
+  background: #1f1f28;
+  border: 1px solid #54546d;
+  border-radius: 0;
+}
+
+tooltip label {
+  color: #dcd7ba;
+  text-shadow: none;
+}
+
+#tray menu menuitem:hover {
+  color: #dcd7ba;
+  background: #2d4f67; /* waveBlue2 */
+}
+
+#tray menu separator {
+  background: #54546d;
+}
