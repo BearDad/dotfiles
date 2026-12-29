@@ -204,24 +204,38 @@ hl.window_rule({
 hl.window_rule({ match = { class = "com.freerdp.client.sdl3" }, workspace = "4", fullscreen = true })
 
 -- AI tools → special scratchpad, floating, centered
+-- Size is a fraction of the current monitor's logical resolution (monitor_w/
+-- monitor_h are evaluated per window), so it adapts to whichever screen the
+-- window opens on instead of a fixed pixel size (1188x720 on a 1920x1080
+-- logical screen, e.g. the BenQ). Rounded + fade in/out, unlike the rest of
+-- the (deliberately bare/instant) setup: these are hover-over scratchpads,
+-- not tiled workspace citizens, so a bit of polish here doesn't add the
+-- visual noise it would on the main workflow. Needs animations.lua's
+-- per-leaf setup below to only animate windows that opt in like this one.
 hl.window_rule({
 	match = {
 		class = "chrome-gemini.google.com__app-Default|chrome-chatgpt.com__-Default|chrome-grok.com__-Default|com\\.anthropic\\.Claude|chrome-www.perplexity.ai__-Default",
 	},
 	workspace = "special",
 	float = true,
-	size = { 990, 600 },
+	size = { "monitor_w * 0.61875", "monitor_h * 0.6667" },
 	center = true,
+	rounding = 10,
+	border_size = 0,
+	animation = "fade",
 })
 
--- T3 Code → IA scratchpad
+-- T3 Code → IA scratchpad (same per-monitor sizing as the AI tools above)
 hl.window_rule({
 	name = "t3code-ia-workspace",
 	match = { class = "^com\\.t3tools\\.T3Code$" },
 	workspace = "special:IA",
 	float = true,
-	size = { 990, 600 },
+	size = { "monitor_w * 0.61875", "monitor_h * 0.6667" },
 	center = true,
+	rounding = 10,
+	border_size = 0,
+	animation = "fade",
 })
 
 -- Gemini on ws5 → tiled

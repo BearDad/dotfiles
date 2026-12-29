@@ -19,6 +19,13 @@ hl.config({
 			size = 8,
 			passes = 3,
 		},
+		-- Shadow has no per-window depth control (only the no_shadow on/off
+		-- toggle), so this range is global — but with gaps_in/out = 0 it's
+		-- only ever visible around floating windows (AI scratchpads, file
+		-- pickers, etc.), never between tiled ones. Default range is 4.
+		shadow = {
+			range = 18,
+		},
 	},
 })
 
