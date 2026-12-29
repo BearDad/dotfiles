@@ -47,7 +47,7 @@
     },
   },
   "tray": {
-    "icon-size": 12,
+    "icon-size": 16,
     "spacing": 4,
     // "icons": {
     // //   "blueman": "bluetooth",
@@ -87,13 +87,13 @@
       "critical": 15,
     },
     "format": "{capacity}%",
-    "format-full": "{icon}",
-    "format-charging": "󰃨",
-    "format-plugged": "",
+    "format-full": "<span font='14px'>{icon}</span>",
+    "format-charging": "<span font='14px'>󰂄</span>",
+    "format-plugged": "<span font='14px'>󰚥</span>",
     "format-alt": "{time} {capacity}",
     // "format-good": "", // An empty format will hide the module
     // "format-full": "",
-    "format-icons": ["", "", "", "", ""],
+    "format-icons": ["󰂎", "󰁼", "󰁾", "󰂀", "󰁹"],
   },
   "battery#bat2": {
     "bat": "BAT2",
@@ -112,7 +112,7 @@
   "network": {
     // "interface": "wlp2*", // (Optional) To force the use of this interface
     "format-wifi": "{essid}",
-    "format-ethernet": "eth",
+    "format-ethernet": "<span font='14px'>󰈀</span>",
     "tooltip-format": "{ifname} via {gwaddr} ",
     "format-linked": "{ifname} (No IP) ",
     "format-disconnected": "Disconnected ⚠",
