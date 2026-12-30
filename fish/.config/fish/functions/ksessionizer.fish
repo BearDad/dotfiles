@@ -9,14 +9,5 @@ function ksessionizer
         echo "No project found"
         return
     end
-    set session ~/.config/kitty/sessions/(basename $project).kitty-session
-    if test -f "$session"
-        kitty --session $session &
-        disown
-        kitty @ close-tab --self
-    else 
-        kitty --working-directory $project &
-        disown
-        kitty @ close-tab --self
-    end
+    ks (basename $project) $project
 end
