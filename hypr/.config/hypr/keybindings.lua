@@ -261,9 +261,8 @@ end)
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"), { description = "toggle notification center" })
 
 -- ── Lid Switch ─────────────────────────────────────────────────────────
-hl.bind(
-	"switch:on:Lid Switch",
-	hl.dsp.exec_cmd("pidof hyprlock || hyprlock & hyprctl dispatch dpms off"),
-	{ locked = true }
-)
-hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("hyprctl dispatch dpms on"), { locked = true })
+hl.bind("switch:on:Lid Switch", function()
+	hl.dispatch(hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
+	hl.dispatch(hl.dsp.dpms({ action = "off" }))
+end, { locked = true })
+hl.bind("switch:off:Lid Switch", hl.dsp.dpms({ action = "on" }), { locked = true })
