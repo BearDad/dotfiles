@@ -1434,7 +1434,22 @@ vim.keymap.set('n', '<leader>nn', function()
     return
   end
   local title = vim.trim(name)
-  local accents = { ['á'] = 'a', ['é'] = 'e', ['í'] = 'i', ['ó'] = 'o', ['ú'] = 'u', ['ü'] = 'u', ['ñ'] = 'n', ['Á'] = 'a', ['É'] = 'e', ['Í'] = 'i', ['Ó'] = 'o', ['Ú'] = 'u', ['Ü'] = 'u', ['Ñ'] = 'n' }
+  local accents = {
+    ['á'] = 'a',
+    ['é'] = 'e',
+    ['í'] = 'i',
+    ['ó'] = 'o',
+    ['ú'] = 'u',
+    ['ü'] = 'u',
+    ['ñ'] = 'n',
+    ['Á'] = 'a',
+    ['É'] = 'e',
+    ['Í'] = 'i',
+    ['Ó'] = 'o',
+    ['Ú'] = 'u',
+    ['Ü'] = 'u',
+    ['Ñ'] = 'n',
+  }
   for k, v in pairs(accents) do
     name = name:gsub(k, v)
   end
@@ -1721,9 +1736,13 @@ local function watch_images_dir(dir)
       svg_timers[svg_file] = timer
     end
     timer:stop()
-    timer:start(300, 0, vim.schedule_wrap(function()
-      if vim.fn.filereadable(svg_file) == 1 then export_svg(svg_file) end
-    end))
+    timer:start(
+      300,
+      0,
+      vim.schedule_wrap(function()
+        if vim.fn.filereadable(svg_file) == 1 then export_svg(svg_file) end
+      end)
+    )
   end)
   if not ok then
     handle:close()
