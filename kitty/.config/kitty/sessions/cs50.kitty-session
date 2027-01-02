@@ -1,0 +1,23 @@
+
+new_tab
+layout grid
+enabled_layouts fat,grid,horizontal,splits,stack,tall,vertical
+set_layout_state {"biased_cols": {}, "biased_rows": {}, "opts": {}, "class": "Grid", "all_windows": {"active_group_idx": 1, "active_group_history": [1, 2, 3], "window_groups": [{"id": 1, "window_ids": [1]}, {"id": 2, "window_ids": [2]}, {"id": 3, "window_ids": [3]}]}, "other_layouts": {"fat": {"main_bias": [0.5, 0.5], "biased_map": {}, "opts": {"full_size": 1, "bias": 50, "mirrored": "n"}, "class": "Fat", "all_windows": {"active_group_idx": 1, "active_group_history": [1, 2, 3], "window_groups": [{"id": 1, "window_ids": [1]}, {"id": 2, "window_ids": [2]}, {"id": 3, "window_ids": [3]}]}}}, "last_used_layout": "fat"}
+cd /home/kuma/git/cs50
+
+launch 'kitty-unserialize-data={"id": 1}' --env=KITTY_SESSIONIZER_ATTACH=cs50-6157.1 --var=zmx=cs50-6157.1
+launch 'kitty-unserialize-data={"id": 2}' --var=zmx=cs50-6157.2
+focus
+launch 'kitty-unserialize-data={"id": 3}' --var=zmx=cs50-6157.3
+
+new_tab
+layout grid
+enabled_layouts fat,grid,horizontal,splits,stack,tall,vertical
+set_layout_state {"biased_cols": {"1": -0.21584984358706977}, "biased_rows": {}, "opts": {}, "class": "Grid", "all_windows": {"active_group_idx": 1, "active_group_history": [4], "window_groups": [{"id": 4, "window_ids": [4]}, {"id": 5, "window_ids": [5]}]}, "other_layouts": {"fat": {"main_bias": [0.5, 0.5], "biased_map": {}, "opts": {"full_size": 1, "bias": 50, "mirrored": "n"}, "class": "Fat", "all_windows": {"active_group_idx": 1, "active_group_history": [4], "window_groups": [{"id": 4, "window_ids": [4]}, {"id": 5, "window_ids": [5]}]}}}, "last_used_layout": "fat"}
+cd /home/kuma/git/cs50
+
+launch 'kitty-unserialize-data={"id": 4}' --var=zmx=cs50-6157.4
+launch 'kitty-unserialize-data={"id": 5}' --cwd=/home/kuma --var=zmx=cs50-6157.5
+focus
+
+focus_tab 1
