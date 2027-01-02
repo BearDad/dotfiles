@@ -1,6 +1,8 @@
 # This file contains fish universal variable definitions.
 # VERSION: 3.0
 SETUVAR --export FZF_DEFAULT_OPTS:\x0a\x09\x2d\x2dcolor\x3dfg\x3a\x2cbg\x3a\x2chl\x3a\x0a\x09\x2d\x2dcolor\x3dfg\x2b\x3a\x2cbg\x2b\x3a\x2chl\x2b\x3a\x0a\x09\x2d\x2dcolor\x3dborder\x3a\x2cheader\x3a\x2cgutter\x3a\x0a\x09\x2d\x2dcolor\x3dspinner\x3a\x2cinfo\x3a\x0a\x09\x2d\x2dcolor\x3dpointer\x3a\x2cmarker\x3a\x2cprompt\x3a
+SETUVAR KITTY_SESSIONIZER_RESTORE:1
+SETUVAR KITTY_SESSIONIZER_ZMX:1
 SETUVAR --export OLLAMA_API_BASE:http\x3a//127\x2e0\x2e0\x2e1\x3a11434
 SETUVAR --export --path PATH:/home/kuma/\x2enpm\x2dglobal/bin\x1e/home/kuma/\x2ebun/bin\x1e/home/linuxbrew/\x2elinuxbrew/bin\x1e/home/linuxbrew/\x2elinuxbrew/sbin\x1e/usr/bin\x1e/home/kuma/\x2elocal/bin\x1e/home/kuma/\x2elocal/lib/hyde\x1e\x2e\x1e/home/kuma/\x2elocal/bin\x1e/home/kuma/\x2elocal/lib/hyde\x1e\x2e\x1e/home/kuma/\x2elocal/bin\x1e/home/kuma/\x2elocal/bin\x1e/usr/local/sbin\x1e/usr/local/bin\x1e/usr/bin/site_perl\x1e/usr/bin/vendor_perl\x1e/usr/bin/core_perl\x1e/home/kuma/\x2ecargo/bin\x1e/home/kuma/\x2e\x2e/\x2e\x2e/usr/local/texlive/2024/bin/x86_64\x2dlinux/\x1e/home/kuma/tmux/\x1e/home/kuma/bin\x1e/home/kuma/apps/\x1e/usr/local/texlive/2024/bin/x86_64\x2dlinux/tlmgr\x1e/usr/local/bin/node\x1e/home/bd23/\x2elocal/bin\x1e/var/lib/flatpak/exports/bin\x1e/usr/lib/jvm/default/bin\x1e/home/kuma/\x2ecargo/bin\x1e/home/kuma/\x2e\x2e/\x2e\x2e/usr/local/texlive/2024/bin/x86_64\x2dlinux/\x1e/home/kuma/tmux/\x1e/home/kuma/bin\x1e/home/kuma/apps/\x1e/usr/local/texlive/2024/bin/x86_64\x2dlinux/tlmgr\x1e/usr/local/bin/node\x1e/home/bd23/\x2elocal/bin
 SETUVAR __fish_initialized:4300
